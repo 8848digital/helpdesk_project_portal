@@ -27,14 +27,16 @@ def search(query, filters=None, limit=20, title_only=False):
         except json.JSONDecodeError:
             filters = {}
 
-    from helpdesk.search_sqlite import HelpdeskSearch, HelpdeskSearchIndexMissingError
+    from frappe.search.sqlite_search import SQLiteSearchIndexMissingError
+
+    from helpdesk.search_sqlite import HelpdeskSearch
 
     search = HelpdeskSearch()
 
     try:
         result = search.search(query, filters=filters, title_only=title_only)
         return result
-    except HelpdeskSearchIndexMissingError:
+    except SQLiteSearchIndexMissingError:
         frappe.throw(_("Search index not available. Please contact administrator."))
 
 
